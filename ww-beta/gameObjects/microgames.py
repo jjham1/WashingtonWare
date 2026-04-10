@@ -1,5 +1,4 @@
 class MicrogameTemplate(object):
-    """ Base class to ensure all minigames have standard, structured methods. """
     
     def __init__(self, engine):
         self.engine = engine
@@ -19,14 +18,11 @@ class MicrogameTemplate(object):
 
 
 class SnoozeGame(MicrogameTemplate):
-    # Visual Puzzle
 
     def handleEvent(self, event):
-        # Handle Mouse drag and drop
         pass
 
 class MatchGame(MicrogameTemplate):
-    # Matching game (3 sprite, <2 seconds)
     
     def update(self, seconds):
         self.timer += seconds

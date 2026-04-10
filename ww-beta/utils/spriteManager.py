@@ -21,7 +21,6 @@ class SpriteManager(object):
       """Used to obtain the singleton instance"""
       if cls._INSTANCE == None:
          cls._INSTANCE = cls._SM()
-      
       return cls._INSTANCE
    
    # Do not directly instantiate this class!
@@ -33,23 +32,49 @@ class SpriteManager(object):
       
       # Static information about the sprite sizes of particular image sheets.
       _SPRITE_SIZES = {
-         "arrow.png" : (8,8)
+         "alarm.png": (32, 34),
+         "wario-computer.png": (362, 278),
+         "wario_sleeping.png": (640, 358),
+         "car/wario-car.png": (536, 280),
+         "car/potato-cars.png": (45, 52),
+         "car/sausage-cars.png": (59, 27),
+         "car/shark-cars.png": (64, 31),
+         "Booger.webp": (20, 20),
+         "car/car-truck.png": (387,200)
+
       }
       
       # A default sprite size
       _DEFAULT_SPRITE = (16,16)
       
       # A list of images that require to be loaded with transparency
-      _TRANSPARENCY = []
+      _TRANSPARENCY = [
+         "booger.png",
+         "wario-computer.png",
+         "wario_sleeping.png",
+         "car/wario-car.png",
+         "car/car-truck.png",
+         "alarm.png",
+         "Booger.webp"
+      ]
       
       # A list of images that require to be loaded with a color key
-      _COLOR_KEY = ["waddleDee.png", "kirby.png", "arrow.png"]
+      _COLOR_KEY = [
+         "car/wario-car.png",
+         "car/potato-cars.png",
+         "car/sausage-cars.png",
+         "car/shark-cars.png",
+         "car/car-truck.png"
+         ]
       
       def __init__(self):
          # Stores the surfaces indexed based on file name
          # The values in _surfaces can be a single Surface
          #  or a two dimentional grid of surfaces if it is an image sheet
-         self._surfaces = {}      
+         self._surfaces = {
+
+
+         }      
       
       def __getitem__(self, key):
          return self._surfaces[key]
